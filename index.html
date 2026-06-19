@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#153e35">
+  <meta name="description" content="A 31-day dinner and weekend lunch planner for a table of three.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="AMAI's Kitchen">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <title>AMAI's Kitchen — Home Menu Planner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Thirty One home">
+      <span class="brand-mark">A</span>
+      <span><strong>AMAI's Kitchen</strong><small>menus for the everyday table</small></span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="#plan">Monthly plan</a>
+      <a href="#pantry">Pantry finder</a>
+      <button class="saved-link" id="installApp" hidden>＋ Add to phone</button>
+      <button class="saved-link" id="shareApp">↗ Share</button>
+      <button class="saved-link" id="savedLink">Saved <span id="savedCount">0</span></button>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">A full month, thoughtfully plated</p>
+        <h1>What’s for <em>dinner?</em><br>Already sorted.</h1>
+        <p class="hero-lead">31 globally inspired dinners for three, plus relaxed weekend lunches. Swap a dish, save a favourite, or cook from what you already have.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#plan">Explore the month <span>↓</span></a>
+          <a class="button secondary" href="#pantry">Use my ingredients</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-label="Illustration of a dinner table">
+        <div class="sun"></div>
+        <div class="plate plate-main"><span>✦</span></div>
+        <div class="plate plate-side"></div>
+        <div class="leaf leaf-one"></div><div class="leaf leaf-two"></div>
+        <div class="herb">❦</div>
+        <p>Made for <strong>3</strong></p>
+      </div>
+    </section>
+
+    <section class="plan-section" id="plan">
+      <div class="section-heading">
+        <div><p class="eyebrow">Your 31-day table</p><h2>One month. No repeats.</h2></div>
+        <p>Each dinner brings together two starters, a comforting gravy and the right accompaniment. Weekends include an easy lunch too.</p>
+      </div>
+
+      <div class="controls" aria-label="Menu filters">
+        <div class="view-toggle" role="group" aria-label="View">
+          <button class="active" data-view="all">All 31 days</button>
+          <button data-view="weekend">Weekend lunches</button>
+          <button data-view="saved">My favourites</button>
+        </div>
+        <label>Start on
+          <select id="startDay">
+            <option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option>
+          </select>
+        </label>
+        <label>Cuisine
+          <select id="cuisineFilter"><option value="all">All cuisines</option></select>
+        </label>
+      </div>
+
+      <div class="legend"><span><i class="dot chicken"></i> Chicken starter</span><span><i class="dot fish"></i> Fish starter</span><span><i class="dot gravy"></i> Gravy</span><span><i class="dot side"></i> Rice / bread</span></div>
+      <div class="menu-grid" id="menuGrid"></div>
+      <div class="empty-state" id="emptyState" hidden><span>♨</span><h3>No menus here yet</h3><p>Try another filter or save a menu you love.</p></div>
+    </section>
+
+    <section class="pantry-section" id="pantry">
+      <div class="pantry-intro">
+        <p class="eyebrow light">Cook what you have</p>
+        <h2>Your pantry has plans.</h2>
+        <p>Tell us what’s in the fridge and cupboard. We’ll find the closest dishes, flag what’s missing, and give you a recipe sized for three.</p>
+        <div class="pantry-notes"><span>✓ Ranked by best match</span><span>✓ Smart substitutions</span><span>✓ Portions for three</span></div>
+      </div>
+      <div class="pantry-tool">
+        <label for="ingredientInput">What ingredients do you have?</label>
+        <div class="ingredient-entry">
+          <input id="ingredientInput" placeholder="e.g. chicken, tomato, ginger…" autocomplete="off">
+          <button id="addIngredient" aria-label="Add ingredient">+</button>
+        </div>
+        <p class="hint">Press Enter or separate ingredients with commas</p>
+        <div class="ingredient-tags" id="ingredientTags"></div>
+        <div class="quick-add"><span>Quick add:</span><button>onion</button><button>tomato</button><button>garlic</button><button>lemon</button><button>jasmine rice</button><button>sushi rice</button><button>arborio rice</button><button>surti kolam</button><button>indrayani</button><button>pomfret</button><button>red snapper</button><button>Norwegian salmon</button><button>rawas</button><button>chicken breast boneless</button><button>chicken thigh boneless</button><button>chicken minced</button><button>chicken drumsticks</button><button>silken tofu</button><button>momen tofu</button></div>
+        <div class="finder-actions">
+          <button class="button coral" id="findRecipes">Find dishes <span>→</span></button>
+          <button class="clear-button" id="clearIngredients">Clear all</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="results-section" id="resultsSection" hidden>
+      <div class="section-heading"><div><p class="eyebrow">From your ingredients</p><h2 id="resultsTitle">Your best matches</h2></div><p id="resultsSummary"></p></div>
+      <div class="recipe-grid" id="recipeGrid"></div>
+    </section>
+  </main>
+
+  <dialog id="recipeDialog">
+    <button class="dialog-close" aria-label="Close">×</button>
+    <div id="dialogContent"></div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status"></div>
+  <footer><div class="brand footer-brand"><span class="brand-mark">A</span><span><strong>AMAI's Kitchen</strong><small>Good food, fewer decisions.</small></span></div><p>Designed for a table of three · Menus stay saved on this device</p></footer>
+  <script src="app.js"></script>
+</body>
+</html>

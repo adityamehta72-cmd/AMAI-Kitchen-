@@ -1,0 +1,13 @@
+{
+  "name": "AMAI's Kitchen",
+  "short_name": "AMAI Kitchen",
+  "description": "A 31-day dinner and weekend lunch planner for a table of three.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#fffdf8",
+  "theme_color": "#153e35",
+  "orientation": "portrait-primary",
+  "icons": [
+    {"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}
+  ]
+}
